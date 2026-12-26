@@ -178,6 +178,7 @@ LAZY_ATTRIBUTES: Final[Mapping[str, Mapping[str, tuple[str, str]]]] = MappingPro
                 "CohereRerankConfig": (".llms.cohere.rerank.transformation", "CohereRerankConfig"),
                 "CohereRerankV2Config": (".llms.cohere.rerank_v2.transformation", "CohereRerankV2Config"),
                 "AzureAIRerankConfig": (".llms.azure_ai.rerank.transformation", "AzureAIRerankConfig"),
+                "HindsightRerankConfig": (".llms.hindsight.rerank.transformation", "HindsightRerankConfig"),
                 "InfinityRerankConfig": (".llms.infinity.rerank.transformation", "InfinityRerankConfig"),
                 "JinaAIRerankConfig": (".llms.jina_ai.rerank.transformation", "JinaAIRerankConfig"),
                 "ScalewayRerankConfig": (".llms.scaleway.rerank.transformation", "ScalewayRerankConfig"),
@@ -187,6 +188,7 @@ LAZY_ATTRIBUTES: Final[Mapping[str, Mapping[str, tuple[str, str]]]] = MappingPro
                 "GeminiDecisionsConfig": (".llms.gemini.decisions.transformation", "GeminiDecisionsConfig"),
                 "VertexAIDecisionsConfig": (".llms.vertex_ai.decisions.transformation", "VertexAIDecisionsConfig"),
                 "NaceDecisionsConfig": (".llms.nace.decisions.transformation", "NaceDecisionsConfig"),
+                "HindsightDecisionsConfig": (".llms.hindsight.decisions.transformation", "HindsightDecisionsConfig"),
                 "TypeSafeDecisionsConfig": (".llms.typesafe.decisions.transformation", "TypeSafeDecisionsConfig"),
                 "ParallelAIDecisionsConfig": (
                     ".llms.parallel_ai.decisions.transformation",

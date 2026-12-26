@@ -5862,6 +5862,10 @@ def get_optional_params_embeddings(
                     continue
                 if param in passed_params and passed_params[param] is not None and param not in optional_params:
                     optional_params[param] = passed_params[param]
+    elif custom_llm_provider == "hindsight":
+        hindsight_params: Final = ("dimensions", "encoding_format")
+        _check_valid_arg(hindsight_params)
+        return {key: value for key, value in non_default_params.items() if key in hindsight_params}
     ## raise exception if non-default value passed for non-openai/azure embedding calls
     elif custom_llm_provider == "openai":
         # 'dimensions` is only supported in `text-embedding-3` and later models
@@ -11678,6 +11682,8 @@ class ProviderConfigManager:
                 if provider == litellm.LlmProviders.SCALEWAY
                 else litellm.JinaAIRerankConfig()
             )
+        elif litellm.LlmProviders.HINDSIGHT == provider:
+            return litellm.HindsightRerankConfig()
         elif litellm.LlmProviders.HOSTED_VLLM == provider:
             return litellm.HostedVLLMRerankConfig()
         elif litellm.LlmProviders.HUGGINGFACE == provider:
@@ -11690,7 +11696,11 @@ class ProviderConfigManager:
             )
 
             return get_nvidia_nim_rerank_config(model)
-        elif litellm.LlmProviders.VERTEX_AI == provider:
+        return ProviderConfigManager._get_default_rerank_config(provider)
+
+    @staticmethod
+    def _get_default_rerank_config(provider: LlmProviders) -> BaseRerankConfig:
+        if litellm.LlmProviders.VERTEX_AI == provider:
             return ProviderConfigManager._get_vertex_ai_rerank_config_cached()
         elif litellm.LlmProviders.SAGEMAKER == provider:
             from litellm.llms.sagemaker.rerank.transformation import SagemakerRerankConfig
@@ -11726,6 +11736,8 @@ class ProviderConfigManager:
                 LlmProviders.GEMINI: litellm.GeminiDecisionsConfig,
                 LlmProviders.PERPLEXITY: litellm.PerplexityDecisionsConfig,
             }[provider]()
+        if provider == LlmProviders.HINDSIGHT:
+            return litellm.HindsightDecisionsConfig()
         if provider == LlmProviders.TYPESAFE:
             return litellm.TypeSafeDecisionsConfig()
         if provider in (LlmProviders.NACE, LlmProviders.VERTEX_AI):
@@ -11733,6 +11745,10 @@ class ProviderConfigManager:
                 LlmProviders.NACE: litellm.NaceDecisionsConfig,
                 LlmProviders.VERTEX_AI: litellm.VertexAIDecisionsConfig.for_model,
             }[provider](model=model)
+        return ProviderConfigManager._get_default_decisions_config(provider)
+
+    @staticmethod
+    def _get_default_decisions_config(provider: LlmProviders) -> BaseDecisionsConfig | None:
         if provider == LlmProviders.OPENROUTER:
             return litellm.OpenRouterDecisionsConfig()
         if provider == LlmProviders.FIREWORKS_AI:

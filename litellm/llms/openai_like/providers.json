@@ -1,4 +1,10 @@
 {
+  "hindsight": {
+    "base_url": "https://inference.hindsight.ai/v1",
+    "api_key_env": "HINDSIGHT_API_KEY",
+    "api_base_env": "HINDSIGHT_API_BASE",
+    "supported_endpoints": ["/v1/embeddings"]
+  },
   "publicai": {
     "base_url": "https://api.publicai.co/v1",
     "api_key_env": "PUBLICAI_API_KEY",
