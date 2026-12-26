@@ -95506,7 +95506,6 @@
         "output_cost_per_token": 0.0,
         "source": "https://inference.hindsight.ai/v1/models",
         "supported_endpoints": [
-            "/v1/rerank",
             "/v1/systemone",
             "/v1/decisions"
         ]
@@ -95518,7 +95517,6 @@
         "output_cost_per_token": 0.0,
         "source": "https://inference.hindsight.ai/v1/models",
         "supported_endpoints": [
-            "/v1/rerank",
             "/v1/systemone",
             "/v1/decisions"
         ],
