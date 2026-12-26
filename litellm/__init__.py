@@ -786,6 +786,7 @@ perplexity_orchestrator_models: Final[set[str]] = set()  # mutable-ok: populated
 aiand_models: Set[str] = set()
 reducto_models: Set[str] = set()
 nace_models: Final[set[str]] = set()  # mutable-ok: populated when the shared model catalog loads
+hindsight_models: Final[set[str]] = set()  # mutable-ok: populated when the shared model catalog loads
 typesafe_models: Final[set[str]] = set()  # mutable-ok: populated when the shared model catalog loads
 bespoke_models: Final[set[str]] = set()  # mutable-ok: populated when the shared model catalog loads
 laya_models: Final[set[str]] = set()  # mutable-ok: populated when the shared model catalog loads
@@ -982,6 +983,7 @@ def _provider_model_sets() -> Mapping[str, set[str]]:  # mutable-ok: live provid
             "aiand": aiand_models,
             "reducto": reducto_models,
             "nace": nace_models,
+            "hindsight": hindsight_models,
             "typesafe": typesafe_models,
             "bespoke": bespoke_models,
             "laya": laya_models,
@@ -1321,6 +1323,7 @@ def _known_models() -> frozenset[str]:
         | docker_model_runner_models
         | reducto_models
         | nace_models
+        | hindsight_models
         | typesafe_models
         | bespoke_models
         | laya_models
@@ -1488,6 +1491,7 @@ def _build_models_by_provider() -> dict[str, Collection[str]]:
         "aiand": aiand_models,
         "reducto": reducto_models,
         "nace": nace_models,
+        "hindsight": hindsight_models,
         "typesafe": typesafe_models,
         "bespoke": bespoke_models,
         "laya": laya_models,
