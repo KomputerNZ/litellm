@@ -1,6 +1,7 @@
 import json
 from typing import Final
 
+import pytest
 import respx
 
 import litellm
@@ -34,3 +35,17 @@ def test_hindsight_rerank_keeps_image_documents_and_token_usage(respx_mock: resp
     }
     assert response.results == [result]
     assert response.meta == {"billed_units": units}
+
+
+def test_rerank_uses_the_hindsight_deployment_and_key_from_the_environment(
+    monkeypatch: pytest.MonkeyPatch, respx_mock: respx.MockRouter
+) -> None:
+    base: Final = "https://inference.example.test/deployment/v1"
+    key: Final = "<API_KEY>"
+    monkeypatch.setenv("HINDSIGHT_API_BASE", base)
+    monkeypatch.setenv("HINDSIGHT_API_KEY", key)
+    route: Final = respx_mock.post(f"{base}/rerank").respond(json={"results": [{"index": 0, "relevance_score": 1.0}]})
+
+    _ = litellm.rerank(model="hindsight/hs-rerank-1", query="red", documents=["red"])
+
+    assert route.calls.last.request.headers["authorization"] == f"Bearer {key}"

@@ -6,7 +6,6 @@ import httpx
 from litellm.litellm_core_utils.litellm_logging import Logging
 from litellm.litellm_core_utils.url_utils import ensure_api_route
 from litellm.llms.base_llm.rerank.transformation import BaseRerankConfig
-from litellm.secret_managers.main import get_secret_str
 from litellm.types.rerank import RerankResponse
 
 
@@ -14,7 +13,7 @@ class HindsightRerankConfig(BaseRerankConfig):
     def get_complete_url(
         self, api_base: str | None, model: str, optional_params: Mapping[str, object] | None = None
     ) -> str:
-        base: Final = api_base or get_secret_str("HINDSIGHT_API_BASE") or "https://inference.hindsight.ai/v1"
+        base: Final = api_base or "https://inference.hindsight.ai/v1"
         return ensure_api_route(base.rstrip("/").removesuffix("/v1"), "v1/rerank")
 
     def validate_environment(
@@ -25,10 +24,9 @@ class HindsightRerankConfig(BaseRerankConfig):
         optional_params: Mapping[str, object] | None = None,
         litellm_params: Mapping[str, object] | None = None,
     ) -> dict[str, object]:  # mutable-ok: BaseRerankConfig requires a dict
-        key: Final = api_key or get_secret_str("HINDSIGHT_API_KEY")
-        if not key:
+        if not api_key:
             raise ValueError("Set HINDSIGHT_API_KEY or pass api_key to rerank")
-        return {"Authorization": f"Bearer {key}", "Content-Type": "application/json", **headers}
+        return {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", **headers}
 
     def get_supported_cohere_rerank_params(
         self, model: str

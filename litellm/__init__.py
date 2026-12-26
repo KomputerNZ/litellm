@@ -1959,6 +1959,9 @@ if TYPE_CHECKING:
     from .llms.azure_ai.rerank.transformation import (
         AzureAIRerankConfig as AzureAIRerankConfig,
     )
+    from .llms.hindsight.rerank.transformation import (
+        HindsightRerankConfig as HindsightRerankConfig,
+    )
     from .llms.infinity.rerank.transformation import (
         InfinityRerankConfig as InfinityRerankConfig,
     )
@@ -1985,6 +1988,9 @@ if TYPE_CHECKING:
     )
     from .llms.nace.decisions.transformation import (
         NaceDecisionsConfig as NaceDecisionsConfig,
+    )
+    from .llms.hindsight.decisions.transformation import (
+        HindsightDecisionsConfig as HindsightDecisionsConfig,
     )
     from .llms.typesafe.decisions.transformation import (
         TypeSafeDecisionsConfig as TypeSafeDecisionsConfig,

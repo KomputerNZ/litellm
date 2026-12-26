@@ -11672,20 +11672,18 @@ class ProviderConfigManager:
                 if should_use_cohere_v1_client(api_base, present_version_params)
                 else litellm.CohereRerankV2Config()
             )
-        elif provider in (LlmProviders.AZURE_AI, LlmProviders.HINDSIGHT, LlmProviders.INFINITY):
-            from litellm.llms.hindsight.rerank.transformation import HindsightRerankConfig
-
-            return {
-                LlmProviders.AZURE_AI: litellm.AzureAIRerankConfig,
-                LlmProviders.HINDSIGHT: HindsightRerankConfig,
-                LlmProviders.INFINITY: litellm.InfinityRerankConfig,
-            }[provider]()
+        elif litellm.LlmProviders.AZURE_AI == provider:
+            return litellm.AzureAIRerankConfig()
+        elif litellm.LlmProviders.INFINITY == provider:
+            return litellm.InfinityRerankConfig()
         elif provider in (litellm.LlmProviders.JINA_AI, litellm.LlmProviders.SCALEWAY):
             return (
                 litellm.ScalewayRerankConfig()
                 if provider == litellm.LlmProviders.SCALEWAY
                 else litellm.JinaAIRerankConfig()
             )
+        elif litellm.LlmProviders.HINDSIGHT == provider:
+            return litellm.HindsightRerankConfig()
         elif litellm.LlmProviders.HOSTED_VLLM == provider:
             return litellm.HostedVLLMRerankConfig()
         elif litellm.LlmProviders.HUGGINGFACE == provider:
@@ -11698,7 +11696,11 @@ class ProviderConfigManager:
             )
 
             return get_nvidia_nim_rerank_config(model)
-        elif litellm.LlmProviders.VERTEX_AI == provider:
+        return ProviderConfigManager._get_default_rerank_config(provider)
+
+    @staticmethod
+    def _get_default_rerank_config(provider: LlmProviders) -> BaseRerankConfig:
+        if litellm.LlmProviders.VERTEX_AI == provider:
             return ProviderConfigManager._get_vertex_ai_rerank_config_cached()
         elif litellm.LlmProviders.SAGEMAKER == provider:
             from litellm.llms.sagemaker.rerank.transformation import SagemakerRerankConfig
@@ -11734,18 +11736,19 @@ class ProviderConfigManager:
                 LlmProviders.GEMINI: litellm.GeminiDecisionsConfig,
                 LlmProviders.PERPLEXITY: litellm.PerplexityDecisionsConfig,
             }[provider]()
-        if provider in (LlmProviders.HINDSIGHT, LlmProviders.TYPESAFE):
-            from litellm.llms.hindsight.decisions.transformation import HindsightDecisionsConfig
-
-            return {
-                LlmProviders.HINDSIGHT: HindsightDecisionsConfig,
-                LlmProviders.TYPESAFE: litellm.TypeSafeDecisionsConfig,
-            }[provider]()
+        if provider == LlmProviders.HINDSIGHT:
+            return litellm.HindsightDecisionsConfig()
+        if provider == LlmProviders.TYPESAFE:
+            return litellm.TypeSafeDecisionsConfig()
         if provider in (LlmProviders.NACE, LlmProviders.VERTEX_AI):
             return {
                 LlmProviders.NACE: litellm.NaceDecisionsConfig,
                 LlmProviders.VERTEX_AI: litellm.VertexAIDecisionsConfig.for_model,
             }[provider](model=model)
+        return ProviderConfigManager._get_default_decisions_config(provider)
+
+    @staticmethod
+    def _get_default_decisions_config(provider: LlmProviders) -> BaseDecisionsConfig | None:
         if provider == LlmProviders.OPENROUTER:
             return litellm.OpenRouterDecisionsConfig()
         if provider == LlmProviders.FIREWORKS_AI:
