@@ -4934,6 +4934,7 @@ class LlmProviders(str, Enum):
     CLF_AI_GATEWAY = "clf_ai_gateway"
     PERPLEXITY = "perplexity"
     PERPLEXITY_ORCHESTRATOR = "perplexity_orchestrator"
+    HINDSIGHT = "hindsight"
     TYPESAFE = "typesafe"
     PARALLEL_AI = "parallel_ai"
     NACE = "nace"

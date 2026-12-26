@@ -17,7 +17,7 @@ from pydantic import (
     field_validator,
     model_serializer,
 )
-from typing_extensions import ReadOnly, Required, TypedDict
+from typing_extensions import NotRequired, ReadOnly, Required, TypedDict
 
 from litellm.types.llms.base import LiteLLMBaseModel
 
@@ -123,10 +123,16 @@ class RerankResponseDocument(TypedDict):
     text: str
 
 
+class RerankImageDocument(TypedDict):
+    type: ReadOnly[Literal["image"]]
+    b64: NotRequired[ReadOnly[str]]
+    url: NotRequired[ReadOnly[str]]
+
+
 class RerankResponseResult(TypedDict, total=False):
     index: Required[int]
     relevance_score: Required[float]
-    document: RerankResponseDocument
+    document: RerankResponseDocument | RerankImageDocument
 
 
 _PROVIDER_USAGE: Final[TypeAdapter[Mapping[str, object] | None]] = TypeAdapter(Mapping[str, object] | None)

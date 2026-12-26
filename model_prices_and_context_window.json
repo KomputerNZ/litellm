@@ -95492,6 +95492,52 @@
             "/v1/ocr"
         ]
     },
+    "hindsight/embeddinggemma-2": {
+        "input_cost_per_token": 5e-08,
+        "litellm_provider": "hindsight",
+        "mode": "embedding",
+        "output_cost_per_token": 0.0,
+        "source": "https://inference.hindsight.ai/v1/models"
+    },
+    "hindsight/hs-decide-1-flash": {
+        "input_cost_per_token": 2e-08,
+        "litellm_provider": "hindsight",
+        "mode": "decisions",
+        "output_cost_per_token": 0.0,
+        "source": "https://inference.hindsight.ai/v1/models",
+        "supported_endpoints": [
+            "/v1/rerank",
+            "/v1/systemone",
+            "/v1/decisions"
+        ]
+    },
+    "hindsight/hs-decide-1-flash-mm": {
+        "input_cost_per_token": 5e-08,
+        "litellm_provider": "hindsight",
+        "mode": "decisions",
+        "output_cost_per_token": 0.0,
+        "source": "https://inference.hindsight.ai/v1/models",
+        "supported_endpoints": [
+            "/v1/rerank",
+            "/v1/systemone",
+            "/v1/decisions"
+        ],
+        "supports_vision": true
+    },
+    "hindsight/hs-embed-1": {
+        "input_cost_per_token": 5e-09,
+        "litellm_provider": "hindsight",
+        "mode": "embedding",
+        "output_cost_per_token": 0.0,
+        "source": "https://inference.hindsight.ai/v1/models"
+    },
+    "hindsight/hs-rerank-1": {
+        "input_cost_per_token": 1.5e-08,
+        "litellm_provider": "hindsight",
+        "mode": "rerank",
+        "output_cost_per_token": 0.0,
+        "source": "https://inference.hindsight.ai/v1/models"
+    },
     "typesafe/jev-1.13.0": {
         "input_cost_per_token": 4.2e-08,
         "litellm_provider": "typesafe",

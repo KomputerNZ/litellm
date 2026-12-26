@@ -428,3 +428,21 @@ async def test_provider_params_are_sent_as_top_level_body_fields(
         "input": ["Hello world"],
         "input_type": "query",
     }
+
+
+def test_hindsight_sends_embedding_options_and_provider_key(
+    respx_mock: respx.MockRouter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HINDSIGHT_API_KEY", "<API_KEY>")
+    route: Final = respx_mock.post("https://inference.hindsight.ai/v1/embeddings").respond(
+        json=_OPENAI_LIKE_EMBEDDING_BODY
+    )
+    _ = litellm.embedding(model="hindsight/hs-embed-1", input=["red", "blue"], dimensions=128, encoding_format="base64")
+    request: Final = route.calls.last.request
+    assert request.headers["authorization"] == "Bearer <API_KEY>"
+    assert json.loads(request.content) == {
+        "model": "hs-embed-1",
+        "input": ["red", "blue"],
+        "dimensions": 128,
+        "encoding_format": "base64",
+    }

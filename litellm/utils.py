@@ -5862,6 +5862,10 @@ def get_optional_params_embeddings(
                     continue
                 if param in passed_params and passed_params[param] is not None and param not in optional_params:
                     optional_params[param] = passed_params[param]
+    elif custom_llm_provider == "hindsight":
+        hindsight_params: Final = ("dimensions", "encoding_format")
+        _check_valid_arg(hindsight_params)
+        return {key: value for key, value in non_default_params.items() if key in hindsight_params}
     ## raise exception if non-default value passed for non-openai/azure embedding calls
     elif custom_llm_provider == "openai":
         # 'dimensions` is only supported in `text-embedding-3` and later models
@@ -11668,10 +11672,14 @@ class ProviderConfigManager:
                 if should_use_cohere_v1_client(api_base, present_version_params)
                 else litellm.CohereRerankV2Config()
             )
-        elif litellm.LlmProviders.AZURE_AI == provider:
-            return litellm.AzureAIRerankConfig()
-        elif litellm.LlmProviders.INFINITY == provider:
-            return litellm.InfinityRerankConfig()
+        elif provider in (LlmProviders.AZURE_AI, LlmProviders.HINDSIGHT, LlmProviders.INFINITY):
+            from litellm.llms.hindsight.rerank.transformation import HindsightRerankConfig
+
+            return {
+                LlmProviders.AZURE_AI: litellm.AzureAIRerankConfig,
+                LlmProviders.HINDSIGHT: HindsightRerankConfig,
+                LlmProviders.INFINITY: litellm.InfinityRerankConfig,
+            }[provider]()
         elif provider in (litellm.LlmProviders.JINA_AI, litellm.LlmProviders.SCALEWAY):
             return (
                 litellm.ScalewayRerankConfig()
@@ -11726,8 +11734,13 @@ class ProviderConfigManager:
                 LlmProviders.GEMINI: litellm.GeminiDecisionsConfig,
                 LlmProviders.PERPLEXITY: litellm.PerplexityDecisionsConfig,
             }[provider]()
-        if provider == LlmProviders.TYPESAFE:
-            return litellm.TypeSafeDecisionsConfig()
+        if provider in (LlmProviders.HINDSIGHT, LlmProviders.TYPESAFE):
+            from litellm.llms.hindsight.decisions.transformation import HindsightDecisionsConfig
+
+            return {
+                LlmProviders.HINDSIGHT: HindsightDecisionsConfig,
+                LlmProviders.TYPESAFE: litellm.TypeSafeDecisionsConfig,
+            }[provider]()
         if provider in (LlmProviders.NACE, LlmProviders.VERTEX_AI):
             return {
                 LlmProviders.NACE: litellm.NaceDecisionsConfig,
